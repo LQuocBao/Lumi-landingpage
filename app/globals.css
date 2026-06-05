@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #4a2e2b; /* Nâu Cà phê / Nâu đất */
+  --color-primary-dark: #361f1d;
+  --color-secondary: #d2b48c; /* Nâu nhạt / Cam đất nhẹ */
+  --color-accent: #d2b48c;
+  --color-text-dark: #4a2e2b;
+  --color-background: #faf7f0; /* Kem / Beige ấm */
+  --font-sans: var(--font-inter), sans-serif;
+  --font-serif: var(--font-noto-serif), serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  :root {
+    --background: #faf7f0;
+    --foreground: #4a2e2b;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-inter), sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-noto-serif), serif;
+    color: var(--foreground);
+  }
+}
+
+.minigame-card {
+  perspective: 1000px;
+}
+
+.minigame-card-inner {
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.minigame-card.flipped .minigame-card-inner {
+  transform: rotateY(180deg);
+}
+
+.minigame-card-front,
+.minigame-card-back {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.minigame-card-back {
+  transform: rotateY(180deg);
+}
